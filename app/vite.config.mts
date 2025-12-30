@@ -13,7 +13,7 @@ import { appRoot, srcRoot } from './path.config'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd()) as unknown as ImportMetaEnv
+  const env = loadEnv(mode, process.cwd())
   return {
     base: `${env.VITE_BASE_URL}/`,
     build: {

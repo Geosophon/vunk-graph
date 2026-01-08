@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "dev": "pnpm run -C app dev",
+    "dev": "pnpm run -C docs dev",
     "ssr:dev": "pnpm run -C app-ssr dev",
     "lint:fix": "oxlint . --fix",
     "lint": "eslint --fix docs/**/*.{ts,tsx,vue}",
@@ -23,21 +23,24 @@
   "dependencies": {
     "@arcgis/core": "^4.34.8",
     "@element-plus/icons-vue": "^2.3.2",
-    "@skzz-template/api": "workspace:*",
-    "@skzz-template/components": "workspace:*",
-    "@skzz-template/composables": "workspace:*",
-    "@skzz-template/shared": "workspace:*",
-    "@skzz-template/stores": "workspace:*",
     "@skzz/platform": "0.0.0-alpha.76",
-    "@skzz/template": "workspace:*",
     "@vuesri/core": "^2.1.0",
     "@vueuse/core": "^14.1.0",
+    "@vunk-graph/api": "workspace:*",
+    "@vunk-graph/components": "workspace:*",
+    "@vunk-graph/composables": "workspace:*",
+    "@vunk-graph/shared": "workspace:*",
+    "@vunk-graph/stores": "workspace:*",
     "@vunk/core": "1.6.7",
     "@vunk/form": "2.16.8",
+    "@vunk/graph": "workspace:*",
     "@vunk/plus": "1.11.6",
     "@vunk/shared": "0.9.1",
     "@vunk/skzz": "0.0.0-alpha.111",
     "element-plus": "npm:element-plus@latest",
+    "graphology": "^0.26.0",
+    "graphology-layout-forceatlas2": "^0.10.1",
+    "sigma": "^3.0.2",
     "vue": "^3.5.26"
   },
   "devDependencies": {

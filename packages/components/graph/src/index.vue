@@ -1,0 +1,50 @@
+<script lang="ts">
+import type { Ref } from 'vue'
+import Sigma from 'sigma'
+import { defineComponent, onMounted, ref } from 'vue'
+import { emits, props } from './ctx'
+import { initGraph } from './useGraph'
+import { provideSigma } from './useSigma'
+
+export default defineComponent({
+  name: 'VkGraph',
+  props,
+  emits,
+  setup (props, { emit }) {
+    const elRef = ref() as Ref<HTMLDivElement>
+    const graph = initGraph()
+    const ready = ref(false)
+
+    onMounted(() => {
+      const sigma = new Sigma(graph, elRef.value, {
+        renderEdgeLabels: true,
+        ...props.defaultOptions,
+      })
+      provideSigma(sigma)
+
+      ready.value = true
+    })
+
+    return {
+      elRef,
+      ready,
+    }
+  },
+})
+</script>
+
+<template>
+  <div
+    ref="elRef"
+    class="vkg-grap"
+  ></div>
+  <slot v-if="ready"></slot>
+</template>
+
+<style>
+.vkg-grap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+</style>

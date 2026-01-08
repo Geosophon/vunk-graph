@@ -1,3 +1,3 @@
-export * from '@skzz-template/shared'
+export * from '@vunk-graph/shared'
 
 /* [PLACEHOLDER] components export */

@@ -1,56 +1,69 @@
 <script lang="ts" setup>
 import { useGraph } from '@vunk-graph/components/graph'
-import forceAtlas2 from 'graphology-layout-forceatlas2'
-import FA2Layout from 'graphology-layout-forceatlas2/worker'
-import { onMounted, onUnmounted } from 'vue'
+import { useLayoutForceatlas2 } from '@vunk-graph/components/layout-forceatlas2'
+import { calculateLinkWidth, calculateNodeSize } from '@vunk-graph/shared/graph'
+import { nextTick, onMounted } from 'vue'
 import { readGraph } from './api'
 
 const graph = useGraph()
+const { start } = useLayoutForceatlas2()
 
-// graph.addNode('1', { label: 'Node 1', x: 0, y: 0, size: 10, color: 'blue' })
-// graph.addNode('2', { label: 'Node 2', x: 1, y: 1, size: 20, color: 'red' })
-// graph.addEdge('1', '2', { size: 5, color: 'purple' })
+const COLORS = [
+  '#5470c6',
+  '#91cc75',
+  '#fac858',
+  '#ee6666',
+  '#73c0de',
+  '#3ba272',
+  '#fc8452',
+  '#9a60b4',
+  '#ea7ccc',
+]
+const typeColorMap = new Map<string, string>()
+let colorIndex = 0
 
-let fa2Layout: FA2Layout | null = null
+function getColor (type: string) {
+  if (!type) {
+    return '#ccc'
+  }
+  if (!typeColorMap.has(type)) {
+    typeColorMap.set(type, COLORS[colorIndex % COLORS.length])
+    colorIndex++
+  }
+  return typeColorMap.get(type)
+}
 
 onMounted(read)
 function read () {
   readGraph().then(({ links, nodes }) => {
+    console.log('graph data loaded', { links, nodes })
+    const targetWeight: Record<string, number> = {}
+    links.forEach((link) => {
+      if (!targetWeight[link.target]) {
+        targetWeight[link.target] = 0
+      }
+      targetWeight[link.target] += link.weight
+
+      Promise.resolve().then(() => {
+        graph.addEdge(link.source, link.target, {
+          size: calculateLinkWidth(link.weight),
+        })
+      })
+    })
+
     nodes.forEach((node) => {
       graph.addNode(node.id, {
         label: node.name,
-        x: Math.random() * 100, // FA2 needs initial positions
-        y: Math.random() * 100,
-        size: 10,
-      })
-    })
-    links.forEach((link) => {
-      graph.addEdge(link.source, link.target, {
-        size: link.weight,
+        x: Math.random() * 1000,
+        y: Math.random() * 1000,
+        size: calculateNodeSize(targetWeight[node.id]),
+        color: getColor(node.entity_type),
       })
     })
 
-    // graph.nodes().forEach((node, i) => {
-    //   const angle = (i * 2 * Math.PI) / graph.order
-    //   graph.setNodeAttribute(node, 'x', 10 * Math.cos(angle))
-    //   graph.setNodeAttribute(node, 'y', 10 * Math.sin(angle))
-    // })
-
-    // Initialize the layout
-    const sensibleSettings = forceAtlas2.inferSettings(graph)
-    fa2Layout = new FA2Layout(graph, {
-      settings: sensibleSettings,
-    })
-    fa2Layout.start()
+    nextTick(start)
   })
 }
-
-onUnmounted(() => {
-  if (fa2Layout) {
-    fa2Layout.stop()
-    fa2Layout.kill()
-  }
-})
 </script>
 
 <template>

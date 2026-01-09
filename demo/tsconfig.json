@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "rootDir": "./src",
+    "noImplicitAny": false,
+    "declaration": false,
+    "declarationDir": null,
+    "outDir": "build"
+  },
+  "include": ["src"]
+}

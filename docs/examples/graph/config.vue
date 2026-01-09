@@ -36,7 +36,7 @@ function getColor (type: string) {
 onMounted(read)
 function read () {
   readGraph().then(({ links, nodes }) => {
-    console.log('graph data loaded', { links, nodes })
+    console.debug('Graph data loaded:', { links, nodes })
     const targetWeight: Record<string, number> = {}
     links.forEach((link) => {
       if (!targetWeight[link.target]) {
@@ -47,6 +47,8 @@ function read () {
       Promise.resolve().then(() => {
         graph.addEdge(link.source, link.target, {
           size: calculateLinkWidth(link.weight),
+          type: 'arrow',
+          label: link.to_entity,
         })
       })
     })

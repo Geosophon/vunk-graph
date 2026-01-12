@@ -9,11 +9,8 @@
       {
         "link": "/label",
         "text": "Label"
-      },
-      {
-        "link": "/hover-highlight",
-        "text": "Hover Highlight"
       }
+
     ]
   },
 
@@ -23,6 +20,15 @@
       {
         "link": "/layout-forceatlas2",
         "text": "Layout ForceAtlas2"
+      }
+    ]
+  },
+  "logic": {
+    "text": "Logic 逻辑",
+    "children": [
+      {
+        "link": "/hover-highlight",
+        "text": "Hover Highlight"
       }
     ]
   }

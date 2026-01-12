@@ -54,6 +54,7 @@ function read () {
         x: Math.random() * 1000,
         y: Math.random() * 1000,
         size: calculateNodeSize(targetWeight[node.id]),
+        entity_type: node.entity_type,
         color: labelMap.value[node.entity_type]?.color
           ?? '#ccc',
       })
@@ -74,7 +75,7 @@ function read () {
   ></VkLabel>
 
   <div class="page-label-x">
-    <VkLabelView></VkLabelView>
+    <VkLabelView filter-key="entity_type"></VkLabelView>
   </div>
 </template>
 

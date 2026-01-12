@@ -2,7 +2,7 @@
 import type { Ref } from 'vue'
 import { VkLabelProvider } from '@vunk-graph/components/label'
 import Sigma from 'sigma'
-import { defineComponent, onMounted, ref } from 'vue'
+import { defineComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { emits, props } from './ctx'
 import { initGraph } from './useGraph'
 import { provideSigma } from './useSigma'
@@ -27,6 +27,10 @@ export default defineComponent({
       provideSigma(sigma)
 
       ready.value = true
+
+      onBeforeUnmount(() => {
+        sigma.kill()
+      })
     })
 
     return {

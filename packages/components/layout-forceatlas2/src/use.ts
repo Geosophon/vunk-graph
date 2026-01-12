@@ -1,3 +1,4 @@
+import type { ForceAtlas2Settings } from 'graphology-layout-forceatlas2'
 import type { InjectionKey, Ref } from 'vue'
 import { useGraph } from '@vunk-graph/composables'
 import forceAtlas2 from 'graphology-layout-forceatlas2'
@@ -11,7 +12,7 @@ const key = 'vunk-graph-layout-forceatlas2' as unknown as InjectionKey<{
   layoutRef: Ref<FA2Layout | null>
 }>
 
-export function initLayoutForceatlas2 () {
+export function initLayoutForceatlas2 (props: { settings?: ForceAtlas2Settings } = {}) {
   const graph = useGraph()
 
   const layoutRef = shallowRef<FA2Layout | null>(null)
@@ -19,7 +20,10 @@ export function initLayoutForceatlas2 () {
   function start () {
     const sensibleSettings = forceAtlas2.inferSettings(graph)
     layoutRef.value = new FA2Layout(graph, {
-      settings: sensibleSettings,
+      settings: {
+        ...sensibleSettings,
+        ...props.settings,
+      },
     })
     layoutRef.value.start()
   }

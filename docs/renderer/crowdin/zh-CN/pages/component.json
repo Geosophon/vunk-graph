@@ -11,5 +11,15 @@
         "text": "Label"
       }
     ]
+  },
+
+  "layout": {
+    "text": "Layout 布局",
+    "children": [
+      {
+        "link": "/layout-forceatlas2",
+        "text": "Layout ForceAtlas2"
+      }
+    ]
   }
 }

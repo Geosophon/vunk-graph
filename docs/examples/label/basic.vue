@@ -16,7 +16,7 @@ const defaultOptions: __VkGraph.DefaultOptions = {
 </script>
 
 <template>
-  <div h-400px>
+  <div h-500px>
     <VkGraph :default-options="defaultOptions">
       <VkLayoutForceatlas2>
         <Config></Config>

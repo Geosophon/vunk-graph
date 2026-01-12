@@ -1,17 +1,15 @@
---- 
-title: Graph
-lang: zh-CN
----
-
 # Graph
 
 Graph
 
-
 ## Basic
 
-:::demo 
+:::demo
 graph/basic
 :::
 
-## Graph 其他
+## Graph Props
+
+:::props
+graph/src/ctx.ts
+:::

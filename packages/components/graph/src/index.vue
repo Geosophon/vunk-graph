@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { Ref } from 'vue'
 import { VkLabelProvider } from '@vunk-graph/components/label'
+import { VkPopupProvider } from '@vunk-graph/components/popup'
 import Sigma from 'sigma'
 import { defineComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { emits, props } from './ctx'
@@ -11,6 +12,7 @@ export default defineComponent({
   name: 'VkGraph',
   components: {
     VkLabelProvider,
+    VkPopupProvider,
   },
   props,
   emits,
@@ -48,7 +50,9 @@ export default defineComponent({
       class="vkg-grap"
     ></div>
     <VkLabelProvider>
-      <slot v-if="ready"></slot>
+      <VkPopupProvider v-if="ready">
+        <slot></slot>
+      </VkPopupProvider>
     </VkLabelProvider>
   </div>
 </template>

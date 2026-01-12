@@ -31,7 +31,7 @@
     "@vunk-graph/composables": "workspace:*",
     "@vunk-graph/shared": "workspace:*",
     "@vunk-graph/stores": "workspace:*",
-    "@vunk/core": "1.6.7",
+    "@vunk/core": "1.6.8",
     "@vunk/form": "2.16.8",
     "@vunk/graph": "workspace:*",
     "@vunk/plus": "1.11.6",

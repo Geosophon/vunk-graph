@@ -9,11 +9,13 @@
       {
         "link": "/label",
         "text": "Label"
+      },
+      {
+        "link": "/popup",
+        "text": "Popup"
       }
-
     ]
   },
-
   "layout": {
     "text": "Layout 布局",
     "children": [

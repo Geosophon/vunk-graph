@@ -29,6 +29,10 @@
       {
         "link": "/hover-highlight",
         "text": "Hover Highlight"
+      },
+      {
+        "link": "/graph-view-ui",
+        "text": "Graph View UI"
       }
     ]
   }

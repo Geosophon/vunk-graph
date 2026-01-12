@@ -5,6 +5,10 @@
       {
         "link": "/graph",
         "text": "Graph"
+      },
+      {
+        "link": "/label",
+        "text": "Label"
       }
     ]
   }

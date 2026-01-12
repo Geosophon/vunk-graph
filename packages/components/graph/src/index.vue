@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { Ref } from 'vue'
+import { VkLabelProvider } from '@vunk-graph/components/label'
 import Sigma from 'sigma'
 import { defineComponent, onMounted, ref } from 'vue'
 import { emits, props } from './ctx'
@@ -8,6 +9,9 @@ import { provideSigma } from './useSigma'
 
 export default defineComponent({
   name: 'VkGraph',
+  components: {
+    VkLabelProvider,
+  },
   props,
   emits,
   setup (props, { emit }) {
@@ -34,15 +38,19 @@ export default defineComponent({
 </script>
 
 <template>
-  <div
-    ref="elRef"
-    class="vkg-grap"
-  ></div>
-  <slot v-if="ready"></slot>
+  <div class="vkg-grap-x">
+    <div
+      ref="elRef"
+      class="vkg-grap"
+    ></div>
+    <VkLabelProvider>
+      <slot v-if="ready"></slot>
+    </VkLabelProvider>
+  </div>
 </template>
 
 <style>
-.vkg-grap {
+.vkg-grap, .vkg-grap-x {
   width: 100%;
   height: 100%;
   position: relative;

@@ -9,6 +9,10 @@
       {
         "link": "/label",
         "text": "Label"
+      },
+      {
+        "link": "/hover-highlight",
+        "text": "Hover Highlight"
       }
     ]
   },

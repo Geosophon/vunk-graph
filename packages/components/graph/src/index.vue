@@ -24,6 +24,7 @@ export default defineComponent({
     onMounted(() => {
       const sigma = new Sigma(graph, elRef.value, {
         renderEdgeLabels: true,
+        enableEdgeEvents: true,
         ...props.defaultOptions,
       })
       provideSigma(sigma)

@@ -7,6 +7,7 @@
     "preview": "vite build && vite preview"
   },
   "dependencies": {
+    "@imengyu/vue3-context-menu": "^1.5.2",
     "@vunk/gsap": "0.0.0-alpha.3",
     "deepdash-es": "^5.3.9",
     "gsap": "^3.13.0"

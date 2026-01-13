@@ -44,15 +44,19 @@ export default defineComponent({
       }
     })
 
-    let timer: any = null
+    let enterTimer: any = null
+    let leaveTimer: any = null
     const enterHandler = ({ edge }: { edge: string }) => {
-      timer = setTimeout(() => {
+      clearTimeout(leaveTimer)
+      enterTimer = setTimeout(() => {
         emit('update:modelValue', edge)
-      }, props.delay)
+      }, props.enterDelay)
     }
     const leaveHandler = () => {
-      clearTimeout(timer)
-      emit('update:modelValue', '')
+      clearTimeout(enterTimer)
+      leaveTimer = setTimeout(() => {
+        emit('update:modelValue', '')
+      }, props.leaveDelay)
     }
 
     onMounted(() => {
@@ -61,7 +65,8 @@ export default defineComponent({
     })
 
     onUnmounted(() => {
-      clearTimeout(timer)
+      clearTimeout(enterTimer)
+      clearTimeout(leaveTimer)
       sigma.off('enterEdge', enterHandler)
       sigma.off('leaveEdge', leaveHandler)
 

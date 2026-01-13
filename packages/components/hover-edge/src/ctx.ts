@@ -7,12 +7,21 @@ export const props = {
     default: '',
   },
   /**
-   * 鼠标悬浮触发高亮的延迟时间 (ms)
+   * 移除时的延迟时间 (ms)
    */
-  delay: {
+  leaveDelay: {
+    type: Number,
+    default: 100,
+  },
+
+  /**
+   * 进入时的延迟时间 (ms)
+   */
+  enterDelay: {
     type: Number,
     default: 0,
   },
+
   /**
    * 悬浮时高亮显示时的颜色
    */

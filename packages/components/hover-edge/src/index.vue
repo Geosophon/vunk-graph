@@ -26,7 +26,7 @@ export default defineComponent({
         sigma.setSetting('edgeReducer', (edge, data) => {
           const baseData = oldEdgeReducer ? oldEdgeReducer(edge, data) : data
           if (edge === edgeId) {
-            const res = { ...baseData, zIndex: 10 }
+            const res = { ...baseData, zIndex: 10, forceLabel: true }
             if (props.activeColor) {
               res.color = props.activeColor
             }

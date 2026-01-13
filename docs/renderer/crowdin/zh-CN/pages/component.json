@@ -33,6 +33,10 @@
         "text": "Hover Highlight"
       },
       {
+        "link": "/search",
+        "text": "Search"
+      },
+      {
         "link": "/graph-view-ui",
         "text": "Graph View UI"
       }

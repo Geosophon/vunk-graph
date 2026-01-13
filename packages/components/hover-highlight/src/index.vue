@@ -11,21 +11,32 @@ export default defineComponent({
     const sigma = useSigma()
     const graph = sigma.getGraph()
 
+    let oldNodeReducer: any = null
+    let oldEdgeReducer: any = null
+    let isApplied = false
+
     watch(() => props.modelValue, (nodeId) => {
       if (nodeId) {
+        if (!isApplied) {
+          oldNodeReducer = sigma.getSetting('nodeReducer')
+          oldEdgeReducer = sigma.getSetting('edgeReducer')
+          isApplied = true
+        }
+
         const hoveredColor = sigma.getNodeDisplayData(nodeId)?.color || ''
         sigma.setSetting('nodeReducer', (node, data) => {
+          const baseData = oldNodeReducer ? oldNodeReducer(node, data) : data
           if (node === nodeId) {
-            return { ...data, zIndex: 3 }
+            return { ...baseData, zIndex: 3 }
           }
           if (
             graph.hasEdge(node, nodeId)
             || graph.hasEdge(nodeId, node)
           ) {
-            return { ...data, zIndex: 2 }
+            return { ...baseData, zIndex: 2 }
           }
           return {
-            ...data,
+            ...baseData,
             zIndex: 0,
             label: '',
             color: props.nodeFadeColor,
@@ -34,11 +45,12 @@ export default defineComponent({
         })
 
         sigma.setSetting('edgeReducer', (edge, data) => {
+          const baseData = oldEdgeReducer ? oldEdgeReducer(edge, data) : data
           if (graph.hasExtremity(edge, nodeId)) {
-            return { ...data, color: hoveredColor, zIndex: 10 }
+            return { ...baseData, color: hoveredColor, zIndex: 10 }
           }
           return {
-            ...data,
+            ...baseData,
             color: props.edgeFadeColor,
             label: '',
             zIndex: 0,
@@ -46,8 +58,11 @@ export default defineComponent({
         })
       }
       else {
-        sigma.setSetting('nodeReducer', null)
-        sigma.setSetting('edgeReducer', null)
+        if (isApplied) {
+          sigma.setSetting('nodeReducer', oldNodeReducer)
+          sigma.setSetting('edgeReducer', oldEdgeReducer)
+          isApplied = false
+        }
       }
     })
 
@@ -69,6 +84,11 @@ export default defineComponent({
       clearTimeout(timer)
       sigma.off('enterNode', enterHandler)
       sigma.off('leaveNode', leaveHandler)
+
+      if (isApplied) {
+        sigma.setSetting('nodeReducer', oldNodeReducer)
+        sigma.setSetting('edgeReducer', oldEdgeReducer)
+      }
     })
 
     return {}

@@ -1,6 +1,6 @@
 <script lang="ts">
 import { useSigma } from '@vunk-graph/composables'
-import { defineComponent, onMounted, onUnmounted, watch } from 'vue'
+import { defineComponent, onBeforeUnmount, onMounted, watch } from 'vue'
 import { emits, props } from './ctx'
 
 export default defineComponent({
@@ -64,7 +64,7 @@ export default defineComponent({
       sigma.on('leaveEdge', leaveHandler)
     })
 
-    onUnmounted(() => {
+    onBeforeUnmount(() => {
       clearTimeout(enterTimer)
       clearTimeout(leaveTimer)
       sigma.off('enterEdge', enterHandler)
@@ -76,11 +76,24 @@ export default defineComponent({
       }
     })
 
-    return {}
+    // #region click
+    onMounted(() => {
+      sigma.on('rightClickEdge', rightClickHandler)
+      sigma.on('rightClickStage', rightClickHandler)
+    })
+    onBeforeUnmount(() => {
+      sigma.off('rightClickEdge', rightClickHandler)
+      sigma.off('rightClickStage', rightClickHandler)
+    })
+    function rightClickHandler ({ event }) {
+      props.modelValue && emit('rightClick', {
+        edge: props.modelValue,
+        original: event.original,
+      })
+    }
+    // #endregion
+
+    return () => null
   },
 })
 </script>
-
-<template>
-  <slot></slot>
-</template>

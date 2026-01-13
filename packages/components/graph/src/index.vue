@@ -39,6 +39,7 @@ export default defineComponent({
     return {
       elRef,
       ready,
+      graph,
     }
   },
 })

@@ -1,3 +1,5 @@
+import type { RightClickEvent } from './types'
+
 export const props = {
   /**
    * 当前高亮的边 ID。支持 v-model。
@@ -33,4 +35,5 @@ export const props = {
 
 export const emits = {
   'update:modelValue': null,
+  'rightClick': (e: RightClickEvent) => e,
 }

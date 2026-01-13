@@ -1,6 +1,15 @@
 import type { RightClickEvent } from './types'
 
 export const props = {
+
+  /**
+   * 是否启用右键菜单功能
+   */
+  contextMenu: {
+    type: Boolean,
+    default: false,
+  },
+
   /**
    * 当前高亮的边 ID。支持 v-model。
    */

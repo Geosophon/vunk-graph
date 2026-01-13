@@ -14,6 +14,9 @@ importers:
       '@element-plus/icons-vue':
         specifier: ^2.3.2
         version: 2.3.2(vue@3.5.26(typescript@5.9.3))
+      '@imengyu/vue3-context-menu':
+        specifier: ^1.5.3
+        version: 1.5.3
       '@sigma/utils':
         specifier: ^3.0.0
         version: 3.0.0(sigma@3.0.2(graphology-types@0.24.8))
@@ -180,9 +183,6 @@ importers:
 
   app:
     dependencies:
-      '@imengyu/vue3-context-menu':
-        specifier: ^1.5.2
-        version: 1.5.2
       deepdash-es:
         specifier: ^5.3.9
         version: 5.3.9
@@ -1638,8 +1638,8 @@ packages:
   '@imengyu/vue-scroll-rect@0.1.7':
     resolution: {integrity: sha512-a1ysL8LV2iFcHzMJ6tlrqr8JKtYIBrb1U3XcbjNmhponENUSbRvxs4b1sJd5sXdCFIIkDydwQM/SjVhfT7uBUw==}
 
-  '@imengyu/vue3-context-menu@1.5.2':
-    resolution: {integrity: sha512-JtM9y4JKsqwpsLQnK38Fm3DqV5ZwIs/HksxQYHU6yUuuWScdr5C+NTF16J0KxmSbMHOTwVTMwJCBkwcC1X6y1w==}
+  '@imengyu/vue3-context-menu@1.5.3':
+    resolution: {integrity: sha512-PysXO1/3r+1fetumAkpZcXG5FyKAS/Bs6TtSvJqcAvk+gSvnN4C6x9KfgN8cBhyCDT8XLHMOzw+gkevY2Mx7zA==}
 
   '@interactjs/types@1.10.27':
     resolution: {integrity: sha512-BUdv0cvs4H5ODuwft2Xp4eL8Vmi3LcihK42z0Ft/FbVJZoRioBsxH+LlsBdK4tAie7PqlKGy+1oyOncu1nQ6eA==}
@@ -8489,7 +8489,7 @@ snapshots:
 
   '@imengyu/vue-scroll-rect@0.1.7': {}
 
-  '@imengyu/vue3-context-menu@1.5.2':
+  '@imengyu/vue3-context-menu@1.5.3':
     dependencies:
       '@imengyu/vue-scroll-rect': 0.1.7
 

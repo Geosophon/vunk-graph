@@ -8,7 +8,7 @@ export async function readGraph (datasetId = '057e5506-a8d6-11f0-91c2-0242ac1200
     url: `/dataset/${datasetId}/graph`,
     headers: {
       // Authentication: 'Bearer user-e961957295ae0a69b0563d334ba7bdc6',
-      Authorization: 'eyJ1c2VybmFtZSI6ImFkbWluIiwiaWQiOiJmMGRkOGY3MS1lNGVlLTExZWUtOGM4NC1hOGExNTk1ODAxYWIiLCJlbWFpbCI6IiIsInR5cGUiOiJVU0VSIn0:1vf6Xo:XnfVdtPJLxckmi5jvgHy3tSvC_hNxdGw8eyYwoV-mtY',
+      Authorization: 'eyJ1c2VybmFtZSI6ImFkbWluIiwiaWQiOiJmMGRkOGY3MS1lNGVlLTExZWUtOGM4NC1hOGExNTk1ODAxYWIiLCJlbWFpbCI6IiIsInR5cGUiOiJVU0VSIn0:1vfWy4:FaYBOkYUCEho9UMMyLXxpaM-5NVlOxMKDz_66RkOcrQ',
     },
   }).then((res) => {
     return res.data as {

@@ -8,6 +8,9 @@
 
 :::demo
 search/basic
+>>>subs
+[search/SearchController]
+>>>
 :::
 
 ## Search Props

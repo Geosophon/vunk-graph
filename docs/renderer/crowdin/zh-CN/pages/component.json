@@ -33,6 +33,10 @@
         "text": "Hover Highlight"
       },
       {
+        "link": "/hover-node",
+        "text": "Hover Node"
+      },
+      {
         "link": "/hover-edge",
         "text": "Hover Edge"
       },

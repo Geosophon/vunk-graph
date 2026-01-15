@@ -1,47 +1,38 @@
-<script lang="ts">
+<script lang="ts" setup>
 import type { Ref } from 'vue'
 import { VkLabelProvider } from '@vunk-graph/components/label'
 import { VkPopupProvider } from '@vunk-graph/components/popup'
 import Sigma from 'sigma'
-import { defineComponent, onBeforeUnmount, onMounted, ref } from 'vue'
-import { emits, props } from './ctx'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { props as dprops, emits } from './ctx'
 import { initGraph } from './useGraph'
 import { provideSigma } from './useSigma'
 
-export default defineComponent({
+defineOptions({
   name: 'VkGraph',
-  components: {
-    VkLabelProvider,
-    VkPopupProvider,
-  },
-  props,
-  emits,
-  setup (props, { emit }) {
-    const elRef = ref() as Ref<HTMLDivElement>
-    const graph = initGraph()
-    const ready = ref(false)
+})
+const props = defineProps(dprops)
+const emit = defineEmits(emits)
 
-    onMounted(() => {
-      const sigma = new Sigma(graph, elRef.value, {
-        renderEdgeLabels: true,
-        enableEdgeEvents: true,
-        ...props.defaultOptions,
-      })
-      provideSigma(sigma)
+const elRef = ref() as Ref<HTMLDivElement>
+const graph = initGraph()
+const ready = ref(false)
 
-      ready.value = true
+onMounted(() => {
+  const sigma = new Sigma(graph, elRef.value, {
+    renderEdgeLabels: true,
+    enableEdgeEvents: true,
+    ...props.defaultOptions,
+  })
+  provideSigma(sigma)
 
-      onBeforeUnmount(() => {
-        sigma.kill()
-      })
-    })
+  ready.value = true
 
-    return {
-      elRef,
-      ready,
-      graph,
-    }
-  },
+  emit('load', { sigma, graph })
+
+  onBeforeUnmount(() => {
+    sigma.kill()
+  })
 })
 </script>
 

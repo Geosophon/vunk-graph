@@ -1,5 +1,4 @@
 import type { App } from 'vue'
-import { ContextMenuItem } from '@imengyu/vue3-context-menu'
 
 import VkHoverEdge from './src/index.vue'
 
@@ -9,7 +8,6 @@ VkHoverEdge.install = (app: App): void => {
   app.component(VkHoverEdge.name || 'VkHoverEdge', VkHoverEdge)
 }
 export {
-  ContextMenuItem,
   VkHoverEdge,
 }
 export default VkHoverEdge

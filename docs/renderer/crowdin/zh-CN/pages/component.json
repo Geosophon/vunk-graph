@@ -5,7 +5,13 @@
       {
         "link": "/graph",
         "text": "Graph"
-      },
+      }
+
+    ]
+  },
+  "data": {
+    "text": "Data 展示",
+    "children": [
       {
         "link": "/label",
         "text": "Label"
@@ -13,6 +19,14 @@
       {
         "link": "/popup",
         "text": "Popup"
+      },
+      {
+        "link": "/search",
+        "text": "Search"
+      },
+      {
+        "link": "/graph-view-ui",
+        "text": "Graph View UI"
       }
     ]
   },
@@ -28,10 +42,7 @@
   "logic": {
     "text": "Logic 逻辑",
     "children": [
-      {
-        "link": "/hover-highlight",
-        "text": "Hover Highlight"
-      },
+
       {
         "link": "/hover-node",
         "text": "Hover Node"
@@ -41,12 +52,12 @@
         "text": "Hover Edge"
       },
       {
-        "link": "/search",
-        "text": "Search"
+        "link": "/hover-highlight",
+        "text": "Hover Highlight"
       },
       {
-        "link": "/graph-view-ui",
-        "text": "Graph View UI"
+        "link": "/link-guide",
+        "text": "Link Guide"
       }
     ]
   }

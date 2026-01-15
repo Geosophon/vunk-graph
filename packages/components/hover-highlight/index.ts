@@ -1,5 +1,6 @@
-import { App } from 'vue'
+import type { App } from 'vue'
 import VkHoverHighlight from './src/index.vue'
+
 export * as __VkHoverHighlight from './src/types'
 
 VkHoverHighlight.install = (app: App): void => {

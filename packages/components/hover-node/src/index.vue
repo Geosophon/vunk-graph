@@ -1,10 +1,8 @@
 <script lang="ts">
-import type { MenuOptions } from '@imengyu/vue3-context-menu'
-import { ContextMenu } from '@imengyu/vue3-context-menu'
+import { ContextMenu } from '@vunk-graph/components/context-menu'
 import { useSigma } from '@vunk-graph/composables'
 import { defineComponent, onBeforeUnmount, onMounted, reactive } from 'vue'
 import { emits, props } from './ctx'
-import '@imengyu/vue3-context-menu/lib/vue3-context-menu.css'
 
 export default defineComponent({
   name: 'VkHoverNode',
@@ -22,7 +20,7 @@ export default defineComponent({
       options: {
         x: 0,
         y: 0,
-      } as MenuOptions,
+      },
     })
 
     let enterTimer: any = null

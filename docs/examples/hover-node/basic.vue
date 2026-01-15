@@ -1,6 +1,7 @@
 <script lang="ts" setup>
+import { ContextMenuItem } from '@vunk-graph/components/context-menu'
 import { VkGraph } from '@vunk-graph/components/graph'
-import { ContextMenuItem, VkHoverNode } from '@vunk-graph/components/hover-node'
+import { VkHoverNode } from '@vunk-graph/components/hover-node'
 import { VkLayoutForceatlas2 } from '@vunk-graph/components/layout-forceatlas2'
 import { ref } from 'vue'
 import Config from '../graph/config.vue'

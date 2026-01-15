@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { NormalObject } from '@vunk/shared'
 import { useSigma } from '@vunk-graph/components/graph'
 import { defineComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { emits, props } from './ctx'
@@ -7,9 +8,9 @@ export default defineComponent({
   name: 'VkGraphViewUi',
   props,
   emits,
-  setup (props, { emit }) {
+  setup (props) {
     const sigma = useSigma()
-    const style = ref({
+    const style = ref<NormalObject>({
       'position': 'absolute' as const,
       'left': '0',
       'top': '0',

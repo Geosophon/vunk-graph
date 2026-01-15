@@ -1,3 +1,10 @@
-export * from '@vunk-graph/shared'
-
-/* [PLACEHOLDER] components export */
+export * from '@vunk-graph/components/context-menu'
+export * from '@vunk-graph/components/graph'
+export * from '@vunk-graph/components/graph-view-ui'
+export * from '@vunk-graph/components/hover-edge'
+export * from '@vunk-graph/components/hover-highlight'
+export * from '@vunk-graph/components/hover-node'
+export * from '@vunk-graph/components/label'
+export * from '@vunk-graph/components/link-guide'
+export * from '@vunk-graph/components/popup'
+export * from '@vunk-graph/components/search'

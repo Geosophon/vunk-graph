@@ -1,5 +1,5 @@
 import type { PropType } from 'vue'
-import type { DefaultOptions } from './types'
+import type { DefaultOptions, LoadEvent } from './types'
 
 export const props = {
   /**
@@ -12,5 +12,7 @@ export const props = {
 }
 
 export const emits = {
+
+  load: (e: LoadEvent) => e,
 
 }

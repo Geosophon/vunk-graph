@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { VkGraph } from '@vunk-graph/components/graph'
 import { useLayoutForceatlas2, VkLayoutForceatlas2 } from '@vunk-graph/components/layout-forceatlas2'
+import { VkPopup } from '@vunk-graph/components/popup'
 import { useGraph } from '@vunk-graph/composables'
-import { defineComponent, nextTick, onMounted } from 'vue'
+import { defineComponent, nextTick, onMounted, ref } from 'vue'
 
 const Initialized = defineComponent({
   setup () {
@@ -33,14 +34,14 @@ const Initialized = defineComponent({
         }
       }
 
-      nextTick(() => {
-        start()
-      })
+      nextTick(start)
     })
 
     return () => null
   },
 })
+
+const visible = ref(false)
 </script>
 
 <template>
@@ -49,6 +50,15 @@ const Initialized = defineComponent({
       <VkLayoutForceatlas2>
         <Initialized />
       </VkLayoutForceatlas2>
+
+      <VkPopup
+        v-model="visible"
+        class="w-100px whitespace-normal"
+      >
+        <template #default="{ node, attributes }">
+          {{ node }} - {{ attributes }}
+        </template>
+      </VkPopup>
     </VkGraph>
   </div>
 </template>

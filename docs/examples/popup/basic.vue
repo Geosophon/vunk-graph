@@ -2,6 +2,7 @@
 import { VkGraph } from '@vunk-graph/components/graph'
 import { VkPopup } from '@vunk-graph/components/popup'
 import { useGraph } from '@vunk-graph/composables'
+
 import { defineComponent, onMounted, ref } from 'vue'
 
 const SimpleData = defineComponent({

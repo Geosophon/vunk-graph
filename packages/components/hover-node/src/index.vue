@@ -36,6 +36,11 @@ export default defineComponent({
       leaveTimer = setTimeout(() => {
         if (props.contextMenu && contextmenuState.show)
           return
+        if (props.beforeLeave) {
+          const v = props.beforeLeave()
+          if (v === false)
+            return
+        }
 
         emit('update:modelValue', '')
       }, props.leaveDelay)

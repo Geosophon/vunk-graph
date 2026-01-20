@@ -1,6 +1,24 @@
+import type { AnyFunc } from '@vunk/shared'
+import type { PropType } from 'vue'
 import type { RightClickEvent } from './types'
 
 export const props = {
+
+  /**
+   * 是否启用popup功能
+   */
+  popup: {
+    type: Boolean,
+    default: false,
+  },
+
+  /**
+   * 触发方式，可选值有 click 和 hover
+   */
+  popupTrigger: {
+    type: String as PropType<'click' | 'hover'>,
+    default: 'hover',
+  },
 
   /**
    * 是否启用右键菜单功能
@@ -32,6 +50,15 @@ export const props = {
     type: Number,
     default: 0,
   },
+
+  /**
+   * before leave 当返回 false 时阻止隐藏
+   */
+  beforeLeave: {
+    type: Function as PropType<AnyFunc>,
+    default: undefined,
+  },
+
 }
 
 export const emits = {

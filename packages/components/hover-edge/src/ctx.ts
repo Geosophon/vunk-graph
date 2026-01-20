@@ -1,3 +1,5 @@
+import type { AnyFunc } from '@vunk/shared'
+import type { PropType } from 'vue'
 import type { RightClickEvent } from './types'
 
 export const props = {
@@ -39,6 +41,14 @@ export const props = {
   activeColor: {
     type: String,
     default: '#409EFF',
+  },
+
+  /**
+   * before leave 当返回 false 时阻止隐藏
+   */
+  beforeLeave: {
+    type: Function as PropType<AnyFunc>,
+    default: undefined,
   },
 }
 

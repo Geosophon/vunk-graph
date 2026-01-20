@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useGraph, useSigma } from '@vunk-graph/composables'
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { useModelComputed } from '@vunk/core/composables'
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { GlobalRendererTemplate } from './core'
 import { props as dprops, emits } from './ctx'
 
@@ -14,46 +15,80 @@ const emit = defineEmits(emits)
 const sigma = useSigma()
 const graph = useGraph()
 
+const model = useModelComputed({
+  default: '',
+  key: 'modelValue',
+}, props, emit)
+
 const coordinates = shallowRef([0, 0])
 const currentNode = ref('')
 const attributes = ref({})
 const state = computed(() => ({
   node: currentNode.value,
   attributes: attributes.value,
-  visible: props.modelValue,
+  visible: !!model.value,
   coordinates: coordinates.value,
 }))
 
-function onClickNode (e: { node: string }) {
-  const { node } = e
-  const attrs = graph.getNodeAttributes(node) as { x?: number, y?: number }
+watch(model, (node) => {
+  if (node) {
+    const attrs = graph.getNodeAttributes(node) as { x?: number, y?: number }
+    if (typeof attrs.x === 'number' && typeof attrs.y === 'number') {
+      currentNode.value = node
+      attributes.value = attrs
+      coordinates.value = [attrs.x, attrs.y]
+    }
+  }
+  else {
+    currentNode.value = ''
+    attributes.value = {}
+  }
+}, { immediate: true })
 
-  if (typeof attrs.x !== 'number' || typeof attrs.y !== 'number')
-    return
-  currentNode.value = node
-  attributes.value = attrs
-  coordinates.value = [attrs.x, attrs.y]
-  emit('update:modelValue', true)
+function onClickNode (e: { node: string }) {
+  model.value = e.node
+}
+
+function onEnterNode (e: { node: string }) {
+  model.value = e.node
+}
+
+function onLeaveNode () {
+  model.value = ''
 }
 
 function onClickStage () {
-  emit('update:modelValue', false)
+  model.value = ''
 }
 
-onMounted(() => {
-  sigma.on('clickNode', onClickNode)
-  sigma.on('clickStage', onClickStage)
-})
+watch(() => props.trigger, (val) => {
+  sigma.off('clickNode', onClickNode)
+  sigma.off('enterNode', onEnterNode)
+  sigma.off('leaveNode', onLeaveNode)
+  sigma.off('clickStage', onClickStage)
+
+  if (val === 'click') {
+    sigma.on('clickNode', onClickNode)
+    sigma.on('clickStage', onClickStage)
+  }
+  else if (val === 'hover') {
+    sigma.on('enterNode', onEnterNode)
+    sigma.on('leaveNode', onLeaveNode)
+    sigma.on('clickStage', onClickStage)
+  }
+}, { immediate: true })
 
 onBeforeUnmount(() => {
   sigma.off('clickNode', onClickNode)
+  sigma.off('enterNode', onEnterNode)
+  sigma.off('leaveNode', onLeaveNode)
   sigma.off('clickStage', onClickStage)
 })
 </script>
 
 <template>
   <GlobalRendererTemplate
-    :active="modelValue"
+    :active="state.visible"
     :data="state"
   >
     <div

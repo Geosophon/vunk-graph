@@ -1,16 +1,21 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 
 export const props = {
-  modelValue: {
-    type: Boolean,
-    default: false,
-  },
+
   /**
-   * @description 是否显示关闭按钮
+   * 当前激活的node或edge
    */
-  closeable: {
-    type: Boolean,
-    default: false,
+  modelValue: {
+    type: String,
+    default: undefined,
+  },
+
+  /**
+   * 触发方式
+   */
+  trigger: {
+    type: String as PropType<'hover' | 'click' | 'none'>,
+    default: 'click',
   },
 }
 

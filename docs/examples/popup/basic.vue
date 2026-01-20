@@ -19,7 +19,7 @@ const SimpleData = defineComponent({
   },
 })
 
-const visible = ref(true)
+const current = ref('')
 </script>
 
 <template>
@@ -27,7 +27,7 @@ const visible = ref(true)
     <VkGraph>
       <SimpleData />
 
-      <VkPopup v-model="visible">
+      <VkPopup v-model="current">
         3213213
       </VkPopup>
     </VkGraph>

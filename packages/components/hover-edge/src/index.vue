@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ContextMenu } from '@vunk-graph/components/context-menu'
-import { useGraph, useSigma } from '@vunk-graph/components/graph'
+import { useEdgeReducer, useGraph, useSigma } from '@vunk-graph/components/graph'
 import { onBeforeUnmount, onMounted, reactive, watch } from 'vue'
 import { props as dprops, emits } from './ctx'
 
@@ -10,6 +10,7 @@ const emit = defineEmits(emits)
 
 const sigma = useSigma()
 const graph = useGraph()
+const { addMiddleware, removeMiddleware } = useEdgeReducer()
 
 const contextmenuState = reactive({
   edge: '',
@@ -20,37 +21,28 @@ const contextmenuState = reactive({
   },
 })
 
-let oldNodeReducer: any = null
-let oldEdgeReducer: any = null
-let isApplied = false
-
-watch(() => props.modelValue, (edgeId) => {
-  if (edgeId && graph.hasEdge(edgeId)) {
-    if (!isApplied) {
-      oldNodeReducer = sigma.getSetting('nodeReducer')
-      oldEdgeReducer = sigma.getSetting('edgeReducer')
-      isApplied = true
+function edgeMiddleware (edge: string) {
+  const edgeId = props.modelValue
+  if (edgeId && graph.hasEdge(edgeId) && edge === edgeId) {
+    const res: any = { zIndex: 10, forceLabel: true }
+    if (props.activeColor) {
+      res.color = props.activeColor
     }
+    return res
+  }
+  return null
+}
 
-    sigma.setSetting('edgeReducer', (edge, data) => {
-      const baseData = oldEdgeReducer ? oldEdgeReducer(edge, data) : data
-      if (edge === edgeId) {
-        const res = { ...baseData, zIndex: 10, forceLabel: true }
-        if (props.activeColor) {
-          res.color = props.activeColor
-        }
-        return res
-      }
-      return baseData
-    })
-  }
-  else {
-    if (isApplied) {
-      sigma.setSetting('nodeReducer', oldNodeReducer)
-      sigma.setSetting('edgeReducer', oldEdgeReducer)
-      isApplied = false
-    }
-  }
+watch(() => props.modelValue, () => {
+  sigma.refresh()
+})
+
+onMounted(() => {
+  addMiddleware(edgeMiddleware)
+})
+
+onBeforeUnmount(() => {
+  removeMiddleware(edgeMiddleware)
 })
 
 let enterTimer: any = null
@@ -87,11 +79,6 @@ onBeforeUnmount(() => {
   clearTimeout(leaveTimer)
   sigma.off('enterEdge', enterHandler)
   sigma.off('leaveEdge', leaveHandler)
-
-  if (isApplied) {
-    sigma.setSetting('nodeReducer', oldNodeReducer)
-    sigma.setSetting('edgeReducer', oldEdgeReducer)
-  }
 })
 
 // #region click

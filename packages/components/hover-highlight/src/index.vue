@@ -1,5 +1,5 @@
 <script lang="ts">
-import { useSigma } from '@vunk-graph/composables'
+import { useEdgeReducer, useNodeReducer, useSigma } from '@vunk-graph/composables'
 import { defineComponent, onMounted, onUnmounted, watch } from 'vue'
 import { emits, props } from './ctx'
 
@@ -10,60 +10,59 @@ export default defineComponent({
   setup (props, { emit }) {
     const sigma = useSigma()
     const graph = sigma.getGraph()
+    const { addMiddleware: addNodeMiddleware, removeMiddleware: removeNodeMiddleware } = useNodeReducer()
+    const { addMiddleware: addEdgeMiddleware, removeMiddleware: removeEdgeMiddleware } = useEdgeReducer()
 
-    let oldNodeReducer: any = null
-    let oldEdgeReducer: any = null
-    let isApplied = false
+    const nodeMiddleware = (node: string) => {
+      const nodeId = props.modelValue
+      if (!nodeId)
+        return null
 
-    watch(() => props.modelValue, (nodeId) => {
-      if (nodeId) {
-        if (!isApplied) {
-          oldNodeReducer = sigma.getSetting('nodeReducer')
-          oldEdgeReducer = sigma.getSetting('edgeReducer')
-          isApplied = true
-        }
-
-        const hoveredColor = sigma.getNodeDisplayData(nodeId)?.color || ''
-        sigma.setSetting('nodeReducer', (node, data) => {
-          const baseData = oldNodeReducer ? oldNodeReducer(node, data) : data
-          if (node === nodeId) {
-            return { ...baseData, zIndex: 3 }
-          }
-          if (
-            graph.hasEdge(node, nodeId)
-            || graph.hasEdge(nodeId, node)
-          ) {
-            return { ...baseData, zIndex: 2 }
-          }
-          return {
-            ...baseData,
-            zIndex: 0,
-            label: '',
-            color: props.nodeFadeColor,
-            highlighted: false,
-          }
-        })
-
-        sigma.setSetting('edgeReducer', (edge, data) => {
-          const baseData = oldEdgeReducer ? oldEdgeReducer(edge, data) : data
-          if (graph.hasExtremity(edge, nodeId)) {
-            return { ...baseData, color: hoveredColor, zIndex: 10 }
-          }
-          return {
-            ...baseData,
-            color: props.edgeFadeColor,
-            label: '',
-            zIndex: 0,
-          }
-        })
+      if (node === nodeId) {
+        return { zIndex: 3 }
       }
-      else {
-        if (isApplied) {
-          sigma.setSetting('nodeReducer', oldNodeReducer)
-          sigma.setSetting('edgeReducer', oldEdgeReducer)
-          isApplied = false
-        }
+      if (
+        graph.hasEdge(node, nodeId)
+        || graph.hasEdge(nodeId, node)
+      ) {
+        return { zIndex: 2 }
       }
+      return {
+        zIndex: 0,
+        label: '',
+        color: props.nodeFadeColor,
+        highlighted: false,
+      }
+    }
+
+    const edgeMiddleware = (edge: string) => {
+      const nodeId = props.modelValue
+      if (!nodeId)
+        return null
+
+      const hoveredColor = sigma.getNodeDisplayData(nodeId)?.color || ''
+      if (graph.hasExtremity(edge, nodeId)) {
+        return { color: hoveredColor, zIndex: 10 }
+      }
+      return {
+        color: props.edgeFadeColor,
+        label: '',
+        zIndex: 0,
+      }
+    }
+
+    watch(() => props.modelValue, () => {
+      sigma.refresh()
+    })
+
+    onMounted(() => {
+      addNodeMiddleware(nodeMiddleware)
+      addEdgeMiddleware(edgeMiddleware)
+    })
+
+    onUnmounted(() => {
+      removeNodeMiddleware(nodeMiddleware)
+      removeEdgeMiddleware(edgeMiddleware)
     })
 
     let timer: any = null
@@ -85,10 +84,8 @@ export default defineComponent({
       sigma.off('enterNode', enterHandler)
       sigma.off('leaveNode', leaveHandler)
 
-      if (isApplied) {
-        sigma.setSetting('nodeReducer', oldNodeReducer)
-        sigma.setSetting('edgeReducer', oldEdgeReducer)
-      }
+      removeNodeMiddleware(nodeMiddleware)
+      removeEdgeMiddleware(edgeMiddleware)
     })
 
     return {}

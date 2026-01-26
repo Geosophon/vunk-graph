@@ -1,15 +1,17 @@
 import { restFetch } from '@vunk/shared/fetch'
+import defaultData from './data.json'
 
-restFetch.baseURL = 'http://localhost:8081/api'
+restFetch.baseURL = 'https://llm.geosophon.com/api'
 
-export async function readGraph (datasetId = '057e5506-a8d6-11f0-91c2-0242ac12000a') {
+export async function readGraph (datasetId = '27c8ed94-cf5d-11f0-8833-1e126fbaeace') {
   return restFetch.request({
     method: 'GET',
     url: `/dataset/${datasetId}/graph`,
     headers: {
-      // Authentication: 'Bearer user-e961957295ae0a69b0563d334ba7bdc6',
-      Authorization: 'eyJ1c2VybmFtZSI6ImFkbWluIiwiaWQiOiJmMGRkOGY3MS1lNGVlLTExZWUtOGM4NC1hOGExNTk1ODAxYWIiLCJlbWFpbCI6IiIsInR5cGUiOiJVU0VSIn0:1vfqIJ:b4ulJSRcO3JPouEALvU0AkePHTmCVABG1s4mxOs3c20',
+      Authorization: 'Authorization: Bearer user-d60a0d0f3aed46f8db842da0c63004d5',
     },
+  }).catch(() => {
+    return { data: defaultData }
   }).then((res) => {
     return res.data as {
       nodes: Node[]

@@ -5,7 +5,9 @@ import { VkPopupProvider } from '@vunk-graph/components/popup'
 import Sigma from 'sigma'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { props as dprops, emits } from './ctx'
+import { initEdgeReducer } from './useEdgeReducer'
 import { initGraph } from './useGraph'
+import { initNodeReducer } from './useNodeReducer'
 import { provideSigma } from './useSigma'
 
 defineOptions({
@@ -13,6 +15,9 @@ defineOptions({
 })
 const props = defineProps(dprops)
 const emit = defineEmits(emits)
+
+const { nodeReducer } = initNodeReducer()
+const { edgeReducer } = initEdgeReducer()
 
 const elRef = ref() as Ref<HTMLDivElement>
 const graph = initGraph()
@@ -22,6 +27,8 @@ onMounted(() => {
   const sigma = new Sigma(graph, elRef.value, {
     renderEdgeLabels: true,
     enableEdgeEvents: true,
+    nodeReducer,
+    edgeReducer,
     ...props.defaultOptions,
   })
   provideSigma(sigma)

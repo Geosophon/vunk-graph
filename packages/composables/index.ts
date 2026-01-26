@@ -1,1 +1,1 @@
-export { useGraph, useSigma } from '@vunk-graph/components/graph'
+export { useEdgeReducer, useGraph, useNodeReducer, useSigma } from '@vunk-graph/components/graph'

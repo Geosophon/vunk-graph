@@ -2,7 +2,7 @@
 import { ContextMenu } from '@vunk-graph/components/context-menu'
 import { useSigma } from '@vunk-graph/composables'
 import { useModelComputed } from '@vunk/core/composables'
-import { defineComponent, onBeforeUnmount, onMounted, reactive, watch } from 'vue'
+import { defineComponent, onBeforeUnmount, onMounted, reactive } from 'vue'
 import { emits, props } from './ctx'
 
 export default defineComponent({

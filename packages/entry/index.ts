@@ -1,4 +1,5 @@
 export * from '@vunk-graph/components/context-menu'
+export * from '@vunk-graph/components/context-menu-stage'
 export * from '@vunk-graph/components/graph'
 export * from '@vunk-graph/components/graph-view-ui'
 export * from '@vunk-graph/components/hover-edge'

@@ -61,6 +61,12 @@ export default defineComponent({
     v-model:show="show"
     :options="contextmenuState.options"
   >
-    <slot></slot>
+    <slot
+      :visible="show"
+      :coordinates="[
+        contextmenuState.options.x,
+        contextmenuState.options.y,
+      ]"
+    ></slot>
   </ContextMenu>
 </template>

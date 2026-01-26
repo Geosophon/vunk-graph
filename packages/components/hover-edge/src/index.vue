@@ -118,6 +118,12 @@ function changeContextmenuShow (show: boolean) {
     :options="contextmenuState.options"
     @update:show="changeContextmenuShow"
   >
-    <slot :edge="contextmenuState.edge"></slot>
+    <slot
+      :edge="contextmenuState.edge"
+      :coordinates="[
+        contextmenuState.options.x,
+        contextmenuState.options.y,
+      ]"
+    ></slot>
   </ContextMenu>
 </template>

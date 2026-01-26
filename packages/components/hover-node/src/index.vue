@@ -102,6 +102,12 @@ export default defineComponent({
     :options="contextmenuState.options"
     @update:show="changeContextmenuShow"
   >
-    <slot :node="contextmenuState.node"></slot>
+    <slot
+      :node="contextmenuState.node"
+      :coordinates="[
+        contextmenuState.options.x,
+        contextmenuState.options.y,
+      ]"
+    ></slot>
   </ContextMenu>
 </template>

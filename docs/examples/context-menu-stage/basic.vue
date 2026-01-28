@@ -5,6 +5,7 @@ import { VkGraph } from '@vunk-graph/components/graph'
 import { VkLayoutForceatlas2 } from '@vunk-graph/components/layout-forceatlas2'
 import { ElMessage } from 'element-plus'
 import Config from '../graph/config.vue'
+import Test from './test.vue'
 
 function handleItemClick (action: string) {
   ElMessage.success(`点击了: ${action}`)
@@ -27,6 +28,7 @@ function handleItemClick (action: string) {
           <ContextMenuItem @click="handleItemClick('重置视图')">
             重置视图
           </ContextMenuItem>
+          <Test></Test>
         </VkContextMenuStage>
       </VkLayoutForceatlas2>
     </VkGraph>

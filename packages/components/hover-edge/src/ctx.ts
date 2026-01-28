@@ -13,6 +13,14 @@ export const props = {
   },
 
   /**
+   * 关闭菜单时是否销毁菜单实例
+   */
+  contextMenuDestroyOnClose: {
+    type: Boolean,
+    default: true,
+  },
+
+  /**
    * 当前高亮的边 ID。支持 v-model。
    */
   modelValue: {

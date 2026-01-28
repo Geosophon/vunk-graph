@@ -1,7 +1,8 @@
 import path from 'node:path'
 import { filePathIgnore } from '@lib-env/build-constants'
 import { genTypes, rollupFiles } from '@lib-env/build-utils'
-import { distDir } from '@lib-env/path'
+import { distDir, workRoot } from '@lib-env/path'
+import alias from '@rollup/plugin-alias'
 import { createTsPlugins, createVuePlugins } from '@vunk/shared/build/rollup/plugins'
 import { gulpTask } from '@vunk/shared/function'
 import { sync } from 'fast-glob'
@@ -27,6 +28,16 @@ export default parallel(
       plugins: [
         ...createTsPlugins(),
         ...createVuePlugins(),
+        alias({
+          entries: [
+            {
+              find: /^@imengyu\/vue3-context-menu$/,
+              replacement: path.resolve(workRoot, './libs/vue3-context-menu.es.js'),
+
+            },
+
+          ],
+        }),
       ],
     })
   }),

@@ -13,6 +13,7 @@ export default eslint({
   },
   ignores: [
     'node_modules',
+    'libs',
     'dist',
     '*.md',
     'docs/vite.config.mts',

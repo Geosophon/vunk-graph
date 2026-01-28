@@ -25,6 +25,14 @@ export const props = {
    */
   contextMenu: {
     type: Boolean,
+    default: true,
+  },
+
+  /**
+   * 关闭菜单时是否销毁菜单实例
+   */
+  contextMenuDestroyOnClose: {
+    type: Boolean,
     default: false,
   },
 

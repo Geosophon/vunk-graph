@@ -100,6 +100,7 @@ export default defineComponent({
     v-if="contextMenu"
     v-model:show="contextmenuState.show"
     :options="contextmenuState.options"
+    :destroy-on-close="contextMenuDestroyOnClose"
     @update:show="changeContextmenuShow"
   >
     <slot

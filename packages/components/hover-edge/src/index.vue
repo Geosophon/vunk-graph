@@ -116,6 +116,7 @@ function changeContextmenuShow (show: boolean) {
     v-if="contextMenu"
     v-model:show="contextmenuState.show"
     :options="contextmenuState.options"
+    :destroy-on-close="contextMenuDestroyOnClose"
     @update:show="changeContextmenuShow"
   >
     <slot

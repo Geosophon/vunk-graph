@@ -1,25 +1,24 @@
 {
   "name": "@vunk-graph/docs",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite build && vite preview"
+    "gen:demos": "node scripts/gen-demo-registry.mjs",
+    "predev": "node scripts/gen-demo-registry.mjs",
+    "prebuild": "node scripts/gen-demo-registry.mjs",
+    "dev": "vike dev",
+    "build": "vike build",
+    "preview": "vike build && vike preview"
   },
   "dependencies": {
+    "@comark/vue": "^0.10.0",
     "@vunk/gsap": "0.0.0-alpha.3",
+    "comark": "^0.10.0",
     "deepdash-es": "^5.3.9",
-    "gsap": "^3.13.0"
+    "gsap": "^3.13.0",
+    "vike-vue-content": "^0.7.1"
   },
   "devDependencies": {
-    "@iconify-json/ri": "^1.2.5",
-    "@shikijs/core": "^3.9.2",
-    "@shikijs/transformers": "^3.9.2",
-    "markdown-it-anchor": "^9.2.0",
-    "markdown-it-container": "^4.0.0",
-    "unplugin-icons": "^22.2.0",
-    "unplugin-vue-components": "^29.0.0",
-    "vite": "^7.1.2",
-    "vitepress": "^1.6.4"
+    "vite": "^8.4.2"
   }
 }

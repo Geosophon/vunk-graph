@@ -2,6 +2,15 @@ shellEmulator: true
 
 trustPolicy: no-downgrade
 
+# 这些传递依赖的较新版本没有 provenance 证明，pnpm 会判定为 trust downgrade 而中断安装。
+# 均为 sass / typescript-eslint / vite 5 生态里的普通工具包，显式放行。
+trustPolicyExclude:
+  - chokidar@4.0.3
+  - semver@6.3.1
+  - ts-api-utils@2.3.0
+  - undici-types@6.21.0
+  - vite@5.4.21
+
 packages:
   - internal/*
   - packages/*
@@ -9,3 +18,13 @@ packages:
   - app
   - app-ssr
   - slidev
+
+minimumReleaseAgeExclude:
+  - vike@0.5.1
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@vaadin/vaadin-usage-statistics': true
+  core-js: true
+  esbuild: true
+  vue-demi: true

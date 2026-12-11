@@ -2,25 +2,14 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vike from 'vike/plugin'
 import { AliasOptions, UserConfig, defineConfig, loadEnv } from 'vite'
-import { appRoot, srcRoot } from './path.config'
+import { appRoot, srcRoot } from './path.config.ts'
 import path from 'path'
-import Icons from 'unplugin-icons/vite'
-import IconsResolver from 'unplugin-icons/resolver'
-import Components from 'unplugin-vue-components/vite'
-import vueDevTools from 'vite-plugin-vue-devtools'
-import { workRoot } from '@lib-env/path'
-import { fixPath } from '@lib-env/build-utils'
-import { createMarkdownPlugin } from '@vunk/shared/vite/markdown'
 import unocss from 'unocss/vite'
 
 const alias: AliasOptions = [
   {
     find: '#s',
     replacement: srcRoot,
-  },
-  {
-    find: '#r',
-    replacement: path.resolve(appRoot, './renderer'),
   },
   {
     find: '#p',
@@ -34,15 +23,28 @@ const alias: AliasOptions = [
     find: '#',
     replacement: path.resolve(appRoot),
   },
+  {
+    /**
+     * 发布包里的 `virtual:vvc-demos` 在依赖预构建阶段会被解析成空对象，
+     * 结果所有 `:::demo` 预览都渲染不出来。用仓库内生成的静态 import map 顶替它。
+     */
+    find: /^virtual:vvc-demos$/,
+    replacement: path.resolve(appRoot, './virtual/demos.ts'),
+  },
 ]
 
 export default defineConfig(async ({ mode }) => {
-  const env = loadEnv(mode, process.cwd()) as unknown as ImportMetaEnv
-  const base = `${env.VITE_BASE_URL}/`
+  const env = loadEnv(mode, process.cwd())
+  /**
+   * 站点子路径，由 .env.{mode} 的 VITE_BASE_URL 决定：
+   * - 本地开发：「/」
+   * - GitHub Pages 项目站点：「/vunk-graph」
+   */
+  const base = `${env.VITE_BASE_URL || ''}/`
 
   const config: UserConfig = {
-
     base,
+
     resolve: {
       alias,
     },
@@ -50,6 +52,8 @@ export default defineConfig(async ({ mode }) => {
     server: {
       port: 9995,
     },
+
+    // 这些包在 SSR 阶段有 CJS / 顶层副作用，交给 Vite 处理而不是当作外部依赖
     ssr: {
       noExternal: [
         '@vuesri-core/**',
@@ -58,66 +62,29 @@ export default defineConfig(async ({ mode }) => {
         '@skzz/platform/**',
         'esri/**',
         '@vunk/gsap/**',
+        'vike-vue-content',
+        'vike-vue-content/**',
       ],
-
     },
+
     build: {
       target: ['esnext'],
     },
 
     plugins: [
-      vueDevTools({
-        launchEditor: 'code-insiders',
-      }),
-
       vike({
         prerender: true,
       }),
 
       vue({
-        include: [/\.vue$/, /\.md$/],
+        include: [/\.vue$/],
       }),
       vueJsx({}),
 
       unocss(),
-
-      await createMarkdownPlugin({
-        base,
-        demoContainerPluginSettings: {
-          root: path.resolve(appRoot, './examples'),
-          codeSourceTransform: fixPath,
-        },
-        sourceContainerPluginSettings: {
-          root: path.resolve(workRoot, 'packages'),
-        },
-        propsContainerPluginSettings: {
-          root: path.resolve(workRoot, 'packages/components'),
-        },
-      }),
-
-      Components({
-        resolvers: [
-          IconsResolver(),
-        ],
-      }),
-
-      Icons(),
     ],
-    // We manually add a list of dependencies to be pre-bundled, in order to avoid a page reload at dev start which breaks vike's CI
-    optimizeDeps: {
-      esbuildOptions: {
-        target: 'esnext',
-        define: {
-          global: 'globalThis',
-        },
-        supported: {
-          bigint: true,
-        },
-      },
 
-    },
-
-  
   }
+
   return config
 })

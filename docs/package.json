@@ -16,9 +16,10 @@
     "comark": "^0.10.0",
     "deepdash-es": "^5.3.9",
     "gsap": "^3.13.0",
-    "vike-vue-content": "^0.7.1"
+    "vike-vue-content": "^0.8.0"
   },
   "devDependencies": {
     "vite": "^8.4.2"
   }
 }
+

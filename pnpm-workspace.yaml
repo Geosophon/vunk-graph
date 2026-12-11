@@ -21,6 +21,7 @@ packages:
 
 minimumReleaseAgeExclude:
   - vike@0.5.1
+  - vike-vue-content@0.8.0
 
 allowBuilds:
   '@parcel/watcher': true
